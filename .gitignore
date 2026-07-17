@@ -1,0 +1,53 @@
+# Created by https://www.toptal.com/developers/gitignore/api/visualstudiocode
+# Edit at https://www.toptal.com/developers/gitignore?templates=visualstudiocode
+
+### VisualStudioCode ###
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+
+# Local History for Visual Studio Code
+.history/
+
+# Built Visual Studio Code Extensions
+*.vsix
+
+### VisualStudioCode Patch ###
+# Ignore all local history of files
+.history
+.ionide
+
+# End of https://www.toptal.com/developers/gitignore/api/visualstudiocode
+
+*.zip
+
+# Claude Code local config: settings.json bakes in absolute local paths and a
+# personal permission allowlist; skills/ may grow entries specific to this
+# machine or operator over time. Never shared, full stop — not curated
+# file-by-file, same coarse-exclusion reasoning as **/private/ below.
+.claude/
+
+# Clojure/Babashka tooling
+.clj-kondo/
+.lsp/
+
+# Python bytecode cache
+__pycache__/
+
+# Node artifacts — editor tooling only (cSpell dictionaries), not the Babashka tool.
+# package.json is committed so the dict config is reproducible; install with `npm install`.
+node_modules/
+package-lock.json
+
+# Sensitive material: single point of control. Anything under a `private/`
+# directory anywhere in the tree is excluded, present or future — see
+# "Private-material coverage" in docs/project-structure.md's Cross-Cutting
+# Conventions. Only vetted, safe-to-commit fixtures belong outside `private/`.
+**/private/
+
+# Local test output directories
+output-test/
+output/

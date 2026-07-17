@@ -1,0 +1,24 @@
+;; Babashka project file.
+;;
+;; The only thing this declares is the classpath: the `src` directory holds the
+;; tool's namespaces (thread, parse-code-jsonl, parse-chat-json, render,
+;; transcript-to-md). Putting `src` on :paths is what lets those files find each
+;; other with ordinary `(:require ...)` regardless of the current working
+;; directory.
+;;
+;; Why this file exists at all — the deployability fix:
+;;   The entry point used to pull in its siblings with `(load-file "src/thread.clj")`
+;;   and friends. `load-file` resolves its argument relative to the *current working
+;;   directory*, not the script, so the tool only ran when launched from the repo
+;;   root. From anywhere else, "src/thread.clj" pointed at nothing and the run died
+;;   with FileNotFoundException. (See workflow/reports/reviews/20260621T0432Z-running-observations.md
+;;   for the three captured runs that surfaced this.)
+;;
+;;   With `src` on the classpath here, the entry point instead does
+;;   `(:require [thread] ...)`. Babashka resolves required namespaces against the
+;;   classpath, which bb.edn anchors to this project root no matter where `bb` is
+;;   invoked from. Run it from inside src/, from a Downloads folder, from anywhere —
+;;   as long as bb finds this bb.edn (by walking up from the CWD, or via the
+;;   BABASHKA_EDN env var / --config flag), the namespaces resolve.
+
+{:paths ["src"]}

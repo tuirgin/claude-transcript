@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+# POSIX launcher (Linux/macOS) so the tool runs from any directory without
+# remembering the --config flag. It pins bb to this project's bb.edn (which puts
+# src/ on the classpath) and to the entry-point script, both resolved relative
+# to where THIS launcher lives rather than the caller's current directory.
+#
+# Put this file's directory (the repo root) on PATH and invoke from anywhere:
+#   transcript-to-md <export.zip|conversations.json|session.jsonl> [out-dir]
+#
+# The Windows equivalent is transcript-to-md.cmd in the same directory.
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec bb --config "$here/bb.edn" "$here/src/transcript_to_md.clj" "$@"

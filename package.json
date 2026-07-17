@@ -1,0 +1,9 @@
+{
+  "name": "claude-transcript-devtools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Editor tooling only (cSpell Clojure dictionary). Not part of the Babashka tool itself.",
+  "devDependencies": {
+    "@cspell/dict-clojure": "^2.0.9"
+  }
+}
