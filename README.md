@@ -3,7 +3,11 @@ title: claude-transcript
 date: 2026-06-20
 ---
 
+<!-- SPDX-License-Identifier: MIT -->
+
 ## What This Is
+
+Claude Code sessions and Claude.ai chat exports are hard to read, search, or archive in their native form (JSONL, or a ZIP of a `conversations.json`). This tool converts either into a single, human-readable Pandoc Markdown file per conversation — something you can read in a text editor, diff, grep, or drop into your own notes.
 
 A Babashka command-line tool that converts Claude conversation exports to Pandoc Markdown. It accepts three input forms across two adapters:
 
@@ -55,7 +59,7 @@ uuid: <conversation uuid>
 <assistant prose>
 ```
 
-A full worked example lives in `reference/private/` (gitignored, real personal content, not shipped) — see `reference/private/README.md` for the catalog.
+No sample input or output ships with this repository — real Claude conversation exports are personal content, and this project does not maintain a sanitized or synthetic fixture. To try the tool or develop it further, supply your own: a Claude Code session JSONL (from `~/.claude/projects/<slug>/<session-uuid>.jsonl`) or a Claude.ai export ZIP, placed anywhere under `reference/private/` — that directory is gitignored (see `**/private/` in `.gitignore`), so anything placed there stays local.
 
 ## How the Parts Fit
 
@@ -73,6 +77,16 @@ src/
 ```
 
 The two adapters normalize fields to a common shape. `thread.clj` handles conversation ordering for both. `render.clj` handles output formatting.
+
+## Getting the Tool
+
+Clone the repository:
+
+```sh
+git clone git@github.com:tuirgin/claude-transcript.git
+```
+
+There is no build or install step — the tool runs directly from the cloned working tree via Babashka. See [Deployment](#deployment) below for putting it on your `PATH`.
 
 ## Requirements
 
@@ -156,10 +170,18 @@ bb src/transcript_to_md.clj reference/private/claude-exports/07-days/<export>.zi
 
 (See `workflow/reports/reviews/20260621T0432Z-running-observations.md` for the deployability bug the launchers and `bb.edn` resolved.)
 
+## Security and Privacy
+
+This tool processes Claude conversation exports, which can contain anything you have ever discussed with Claude — personal, professional, or otherwise sensitive content. The tool itself does not transmit data anywhere; it reads local input files and writes local Markdown output. But the output is a faithful copy of that content in a more readable form, so treat converted transcripts with the same care as the exports they came from. Where you store, share, or commit the resulting Markdown is your responsibility.
+
 ## Project Status
 
-Phase 1 (build) is complete: the tool is built and verified through the final diff gate (see `workflow/reports/reviews/20260621T0141Z-final-diff-gate.md`). The project is now in Phase 2 (acquire the language). See `CLAUDE.md` for the project operating rules, phase state, and quality constraints.
+The tool is feature-complete for its intended use and is now in ordinary maintenance. See `CLAUDE.md` for the project's standing conventions and operating rules.
 
-Since then, the `switches` branch added the five command-line switches documented above — `--flat`, `--date-format`, `--dry-run` with its collision policy (`--overwrite` / `--skip-existing`), and `--tool-verbosity` with `--truncate-lines` — on a `babashka.cli` parsing foundation. A code review of that branch (`workflow/reports/reviews/20260715T1745Z-switches-code-review.md`) found five defects, all since fixed and re-verified: a dry run aborted on the first collision instead of previewing every conversation, a real run aborted mid-stream leaving a partial write, `--truncate-lines` and an empty `--date-format` went unvalidated, and a flag split across the positional arguments was silently swallowed. The archived plans for that work are under `workflow/plans/completed/`.
+Since the initial build, the `switches` branch added the five command-line switches documented above — `--flat`, `--date-format`, `--dry-run` with its collision policy (`--overwrite` / `--skip-existing`), and `--tool-verbosity` with `--truncate-lines` — on a `babashka.cli` parsing foundation. A code review of that branch (`workflow/reports/reviews/20260715T1745Z-switches-code-review.md`) found five defects, all since fixed and re-verified: a dry run aborted on the first collision instead of previewing every conversation, a real run aborted mid-stream leaving a partial write, `--truncate-lines` and an empty `--date-format` went unvalidated, and a flag split across the positional arguments was silently swallowed. The archived plans for that work are under `workflow/plans/completed/`.
 
 The review is also the record of a methodological finding worth more than the switches themselves: one parser rule was described confidently and wrongly four times in a row, each time from a real trace, before anyone varied the right input. That account is `inquiry/20260715T1825Z-behavioral-claims-need-bisection.md`, and the rule it produced is now a standing instruction in `CLAUDE.md`.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
