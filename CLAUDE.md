@@ -45,10 +45,10 @@ A Clojure programmer reading this code should recognize it as ordinary, not as a
 
 ## Environment
 
-- **Developed and used on native Windows, no WSL, and untested on any \*nix environment.** This reflects where the operator's attention currently sits, not a preference against \*nix or a claim about portability — Babashka is a single native binary with sub-100ms startup and first-class Windows support, but nothing here has been run to confirm behavior elsewhere.
-- **Install:** `scoop install babashka` (or the documented Windows installer). Verify with `bb --version`.
-- **Shell:** the Bash tool in this harness runs Git Bash, so shell invocations are POSIX `sh`. Babashka does not care which shell launched it.
-- **Line endings and path separators:** use `babashka.fs` for all path construction. Normalize newlines in rendered output to `\n`; confirm this behaviorally, not by assumption.
+- **Developed on native Windows; also verified under WSL2 (Linux filesystem, not `/mnt/c/...`).** Confirmed 2026-07-17: dry-run and real conversion of Code session JSONL (including a session with subagent/tool-result side files) and Chat export ZIPs, collision refusal, `--skip-existing`, and output correctness all behave the same as on Windows. Babashka is a single native binary with first-class support on both platforms.
+- **Install (Windows):** `scoop install babashka` (or the documented Windows installer). **Install (Linux/WSL2):** see the Babashka installer script or your distro's package if available. Verify with `bb --version` either way.
+- **Shell:** the Bash tool in this harness runs Git Bash on Windows or the native shell under WSL2/Linux; shell invocations are POSIX `sh` either way. Babashka does not care which shell launched it.
+- **Line endings and path separators:** use `babashka.fs` for all path construction. Rendered output is confirmed LF-only on both platforms (spot-checked under WSL2). Do not assume correctness on a platform this hasn't been run on — confirm behaviorally.
 
 ## Project Structure
 
